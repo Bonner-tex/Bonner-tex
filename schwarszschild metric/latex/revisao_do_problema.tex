@@ -1,0 +1,88 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[top=3 cm, bottom=2 cm, left=3 cm, right=2 cm] {geometry}%margem pequena que copiei do Word
+%\usepackage[top=2.5 cm, bottom=1.5 cm, left=1.5 cm, right=1.5 cm] {geometry}
+\usepackage{times}
+\usepackage[brazil]{babel}
+\usepackage{multicol}
+\usepackage[pages=some]{background}
+\usepackage{mathptmx}
+\usepackage[shortlabels]{enumitem}
+\usepackage{physics}
+\RequirePackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{subeqnarray}
+\usepackage{mathptmx}%lambda bonito
+\usepackage{indentfirst}%sempre colocar aquele bagulho no início do paragráfo q esqueci o nome
+\usepackage{color}
+%\counterwithin{equation}{subsection} %conta as equações por sessão
+\setcounter{equation}{0} %conta somente as equações utilizadas
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=cyan, pdftitle={Paradas Andrei}}
+\theoremstyle{definition} %para as definições não ficarem em itálico. Requer pacote amsmath
+\newtheorem{teo}{Teorema}[subsection]
+\newtheorem{prop}{Proposição}[subsection]
+\newtheorem{Nota}{Notação}[subsection]
+\newtheorem{lema}{Lema}[subsection]
+\newtheorem{axioma}{Axioma}[subsection]
+\newtheorem{cor}{Corolário}[subsection]
+\newtheorem{ex}{Exemplo}[subsection]
+\newtheorem{af}{Afirmação}[subsection]
+\newtheorem{Def}{Definição}[subsection]
+\newtheorem{obs}{Observação}[subsection]
+\newenvironment{dem}[1][Prova]{\noindent\textbf{#1.} }{\hfill\ \rule{0.5em}{0.5em}}
+\newcommand*{\QEDA}{\hfill\ensuremath{\blacksquare}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ic}{\mathrm{i}}
+\newcommand{\tx}[1]{\textrm{#1}}
+\newcommand{\vh}[1]{\hat{#1}}
+\newcommand{\oball}[1]{\tx{B}{(#1)}}
+\newcommand{\cball}[1]{\tx{B}{[#1]}}
+\newcommand{\limite}{\displaystyle\lim}
+\newcommand{\soma}{\displaystyle\sum}
+\newcommand{\inter}[1]{\textrm{int.}{(#1)}}
+\newcommand{\frt}[1]{\textrm{fr.}{(#1)}}
+\newcommand{\interno}[2]{\left <#1,#2\right >}
+
+\title{\textbf{Alguns resultados}}
+\author{Willian}
+
+\begin{document}
+	\maketitle
+	
+	Sabemos que a métrica de Reissner-Nordström é:
+	
+	\begin{equation*}
+		ds^2 = -Bdt^2 + B^{-1}dr^2 + r^2d\theta^2 + r^2\sin[2](\theta)d\varphi,
+	\end{equation*}
+	
+	\noindent onde temos: $B = 1 - \dfrac{r_s}{r} + \dfrac{r_Q^2}{r^2} = \dfrac{r^2 - rr_s + r_Q^2}{r^2}$.\\
+	
+	Utilizando métodos da geometria diferencial, em especifico o operado de Laplace-Beltrami, esperamos obter:
+	
+	\begin{equation}
+		\square \Psi = 0,
+	\end{equation}
+	
+	\noindent onde $\Psi = \Psi(t,r,\theta,\varphi)$.\\
+	
+	O operador de Laplace-Beltrami é dado por:
+	\begin{equation}
+		\square \Psi = \dfrac{1}{\sqrt{|g|}}\partial_{\mu}\qty(\sqrt{|g|}g^{\mu\nu} \partial_{\nu} \Psi).
+	\end{equation}
+	
+	Aplicando o operador de D'Alambert na métrica de Reissner-Nordstöm obtemos:
+	\begin{equation}\label{da2}
+		\square\Psi = \qty (-B^{-1}\partial^{2}_{t} + B\partial^{2}_{r} + \qty(\dfrac{1}{r^2})\partial^{2}_{\theta} + \qty(\dfrac{1}{r^2\textrm{sin}^2\theta})\partial^{2}_{\phi} + \qty(\dfrac{2r-r_s}{r^2})\partial_{r} + \qty(\dfrac{\cot\theta}{r^2})\partial_{\theta})\Psi,
+	\end{equation}
+	
+	\centering\textcolor{red}{Volta aqui depois de revisar corretamente separação de variáveis!}
+
+
+	
+\end{document}

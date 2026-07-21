@@ -1,0 +1,334 @@
+\documentclass[fleqn]{article}
+
+%% Created with wxMaxima 21.05.2
+
+\setlength{\parskip}{\medskipamount}
+\setlength{\parindent}{0pt}
+\usepackage{iftex}
+\ifPDFTeX
+  % PDFLaTeX or LaTeX 
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\else
+  %  XeLaTeX or LuaLaTeX
+  \usepackage{fontspec}
+\fi
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{amsmath}
+\usepackage{grffile}
+\usepackage{ifthen}
+\newsavebox{\picturebox}
+\newlength{\pictureboxwidth}
+\newlength{\pictureboxheight}
+\newcommand{\includeimage}[1]{
+    \savebox{\picturebox}{\includegraphics{#1}}
+    \settoheight{\pictureboxheight}{\usebox{\picturebox}}
+    \settowidth{\pictureboxwidth}{\usebox{\picturebox}}
+    \ifthenelse{\lengthtest{\pictureboxwidth > .95\linewidth}}
+    {
+        \includegraphics[width=.95\linewidth,height=.80\textheight,keepaspectratio]{#1}
+    }
+    {
+        \ifthenelse{\lengthtest{\pictureboxheight>.80\textheight}}
+        {
+            \includegraphics[width=.95\linewidth,height=.80\textheight,keepaspectratio]{#1}
+            
+        }
+        {
+            \includegraphics{#1}
+        }
+    }
+}
+\newlength{\thislabelwidth}
+\DeclareMathOperator{\abs}{abs}
+
+\definecolor{labelcolor}{RGB}{100,0,0}
+
+\begin{document}
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i214)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+/*Pseudoesfera\ pS3*/\\
+x[1]:a*sin(u)*sin(v)*sin(w);\\
+x[2]:a*sin(u)*sin(v)*cos(w);\\
+x[3]:a*sin(u)*cos(v);\\
+x[4]:a*(log(tan(u/2))+cos(u));
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle \tag{\% o211} 
+a \sin{(u)} \sin{(v)} \sin{(w)}\mbox{}\]
+
+\[\tag{\% o212} 
+a \sin{(u)} \sin{(v)} \cos{(w)}\mbox{}\]
+
+\[\tag{\% o213} 
+a \sin{(u)} \cos{(v)}\mbox{}\]
+
+\[\tag{\% o214} 
+a\, \left( \cos{(u)}+\log{\left( \tan{\left( \frac{u}{2}\right) }\right) }\right) \mbox{}
+\]
+%%%%%%%%%%%%%%%%
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+ --\ensuremath{\ensuremath{>}}	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+np:3\$;\\
+d:4\$;\\
+q[1]:u\$;\\
+q[2]:v\$;\\
+q[3]:w\$;
+\end{minipage}
+
+\noindent%
+
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i222)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+\\
+declare\_index\_properties\ (g,\ [postsubscript,\ postsubscript])\$;\\
+put\ (g,\ "\ ",\ display\_index\_separator)\$;\\
+for\ i:1\ thru\ np\ do\\
+\ \ \ \ (\\
+\ \ \ \ \ \ \ \ for\ j:1\ thru\ np\ do\\
+\ \ \ \ \ \ \ \ \ \ \ \ (\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ G[i,j]:sum(diff(x[k],q[i])*diff(x[k],q[j]),k,1,d),\ disp(g[i,j]\ =\ G[i,j])\\
+\ \ \ \ \ \ \ \ \ \ \ \ )\\
+\ \ \ \ )\$;\\
+/*G[1,1]:\ trigsimp(a\^\ 2*cos(u)\^\ 2*sin(v)\^\ 2*sin(w)\^\ 2+a\^\ 2*cos(u)\^\ 2*sin(v)\^\ 2*cos(w)\^\ 2+a\^\ 2*cos(u)\^\ 2*cos(v)\^\ 2+a\^\ 2*(csc(u)-sin(u))\^\ 2)\$;/*aqui\ inseri\ a\ manipulação\ trigonométrica\ necessária*/\\
+for\ i:1\ thru\ np\ do\\
+\ \ \ \ (\\
+\ \ \ \ \ \ \ \ for\ j:1\ thru\ np\ do\\
+\ \ \ \ \ \ \ \ \ \ \ \ (\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ M[i,j]:trigsimp(G[i,j]),\ disp(g[i,j]\ =\ M[i,j])\\
+\ \ \ \ \ \ \ \ \ \ \ \ )\\
+\ \ \ \ )\$;*/
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle {g}^{1 1}={{a}^{2}} {{\cos{(u)}}^{2}} {{\sin{(v)}}^{2}} {{\sin{(w)}}^{2}}+{{a}^{2}} {{\cos{(u)}}^{2}} {{\sin{(v)}}^{2}} {{\cos{(w)}}^{2}}+{{a}^{2}} {{\cos{(u)}}^{2}} {{\cos{(v)}}^{2}}+{{a}^{2}} {{\left( \frac{{{\sec{\left( \frac{u}{2}\right) }}^{2}}}{2 \tan{\left( \frac{u}{2}\right) }}-\sin{(u)}\right) }^{2}}{g}^{1 2}={{a}^{2}} \cos{(u)} \sin{(u)} \cos{(v)} \sin{(v)} {{\sin{(w)}}^{2}}+{{a}^{2}} \cos{(u)} \sin{(u)} \cos{(v)} \sin{(v)} {{\cos{(w)}}^{2}}-{{a}^{2}} \cos{(u)} \sin{(u)} \cos{(v)} \sin{(v)}{g}^{1 3}=0
+{g}^{2 1}={{a}^{2}} \cos{(u)} \sin{(u)} \cos{(v)} \sin{(v)} {{\sin{(w)}}^{2}}+{{a}^{2}} \cos{(u)} \sin{(u)} \cos{(v)} \sin{(v)} {{\cos{(w)}}^{2}}-{{a}^{2}} \cos{(u)} \sin{(u)} \cos{(v)} \sin{(v)}{g}^{2 2}={{a}^{2}} {{\sin{(u)}}^{2}} {{\cos{(v)}}^{2}} {{\sin{(w)}}^{2}}+{{a}^{2}} {{\sin{(u)}}^{2}} {{\cos{(v)}}^{2}} {{\cos{(w)}}^{2}}+{{a}^{2}} {{\sin{(u)}}^{2}} {{\sin{(v)}}^{2}}{g}^{2 3}=0
+{g}^{3 1}=0
+{g}^{3 2}=0
+{g}^{3 3}={{a}^{2}} {{\sin{(u)}}^{2}} {{\sin{(v)}}^{2}} {{\sin{(w)}}^{2}}+{{a}^{2}} {{\sin{(u)}}^{2}} {{\sin{(v)}}^{2}} {{\cos{(w)}}^{2}}\mbox{}
+\]
+%%%%%%%%%%%%%%%%
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i223)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+G[1,1]:\ trigsimp(a\^\ 2*cos(u)\^\ 2*sin(v)\^\ 2*sin(w)\^\ 2+a\^\ 2*cos(u)\^\ 2*sin(v)\^\ 2*cos(w)\^\ 2+a\^\ 2*cos(u)\^\ 2*cos(v)\^\ 2+a\^\ 2*(csc(u)-sin(u))\^\ 2)\$;
+\end{minipage}
+
+\noindent%
+
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i226)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+gm:trigsimp(genmatrix(G,np,np));\\
+ginv:invert(gm);
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle \tag{\% o225} 
+\begin{pmatrix}\frac{{{a}^{2}} {{\cos{(u)}}^{2}}}{{{\sin{(u)}}^{2}}} & 0 & 0\\
+0 & {{a}^{2}} {{\sin{(u)}}^{2}} & 0\\
+0 & 0 & {{a}^{2}} {{\sin{(u)}}^{2}} {{\sin{(v)}}^{2}}\end{pmatrix}\mbox{}\]
+
+\[\tag{\% o226} 
+\begin{pmatrix}\frac{{{\sin{(u)}}^{2}}}{{{a}^{2}} {{\cos{(u)}}^{2}}} & 0 & 0\\
+0 & \frac{1}{{{a}^{2}} {{\sin{(u)}}^{2}}} & 0\\
+0 & 0 & \frac{1}{{{a}^{2}} {{\sin{(u)}}^{2}} {{\sin{(v)}}^{2}}}\end{pmatrix}\mbox{}
+\]
+%%%%%%%%%%%%%%%%
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i239)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+/*Cálculo\ do\ símbolo\ de\ Christoffel*/\\
+declare\_index\_properties\ (\ensuremath{\Gamma},\ [postsubscript,\ postsubscript,postsuperscript])\$;\\
+put\ (\ensuremath{\Gamma},\ "\ ",\ display\_index\_separator)\$;\\
+for\ r:\ 1\ thru\ np\ do\\
+(\\
+\ \ \ \ for\ b:\ 1\ thru\ np\ do\\
+\ \ \ \ (\\
+\ \ \ \ \ \ \ \ for\ c:\ 1\ thru\ np\ do\\
+\ \ \ \ \ \ \ \ (\\
+\ \ \ \ \ \ \ \ \ \ \ \ C[r,b,c]:1/2*sum((ginv[r,d])*(diff(gm[d,c],q[b])\ +\ diff(gm[b,d],q[c])\ -\ diff(gm[b,c],q[d]),d,1,np)),\ disp(\ensuremath{\Gamma}[r,b,c]\ =C[r,b,c])\\
+\ \ \ \ \ \ \ \ )\\
+\ \ \ \ \ \ \ \ )\\
+\ \ \ \ )\$;
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle \ensuremath{\mathrm{sum}}\mbox{%default
+: expected exactly }4\mbox{%default
+ arguments but got }1: \left[ {{\ensuremath{\mathrm{ginv}}}_{r,d}} \left( \frac{d}{d {q_b}} {{\ensuremath{\mathrm{gm}}}_{d,c}}+\frac{d}{d {q_c}} {{\ensuremath{\mathrm{gm}}}_{b,d}}-\frac{d}{d {q_d}} {{\ensuremath{\mathrm{gm}}}_{b,c}}\operatorname{,}d\operatorname{,}1\operatorname{,}\ensuremath{\mathrm{np}}\right) \right] \mbox{%error
+ -- an error. To debug this try: debugmode(true);}\mbox{}
+\]
+%%%%%%%%%%%%%%%%
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i232)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+/*Tensor\ de\ Curvatura*/\\
+declare\_index\_properties\ (R,\ [postsubscript,\ postsubscript,\ postsubscript,postsuperscript])\$;\\
+put\ (R,\ "\ ",\ display\_index\_separator)\$;\\
+for\ r:\ 1\ thru\ np\ do\\
+(\\
+\ \ \ \ for\ b:\ 1\ thru\ np\ do\\
+\ \ \ \ (\\
+\ \ \ \ \ \ \ \ for\ c:\ 1\ thru\ np\ do\\
+\ \ \ \ \ \ \ \ (\\
+\ \ \ \ \ \ \ \ \ \ \ \ for\ d:\ 1\ thru\ np\ do\\
+\ \ \ \ \ \ \ \ \ \ \ \ (\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[r,b,c,d]:\ trigsimp(diff(C[d,r,c],q[b])\ -\ diff(C[d,r,b],q[c])\ +\ sum(C[z,r,c]*C[d,z,b],z,1,np)\ -\ sum(C[j,r,b]*C[d,j,c],j,1,np)),\ disp(R[r,b,c,d]\ =\ S[r,b,c,d])\\
+\ \ \ \ \ \ \ \ \ \ \ \ )\\
+\ \ \ \ \ \ \ \ )\\
+\ \ \ \ )\\
+)\$;
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle {R}^{1}^{1 1 1}=0
+{R}^{2}^{1 1 1}=0
+{R}^{3}^{1 1 1}=0
+{R}^{1}^{1 1 2}=0
+{R}^{2}^{1 1 2}=\frac{{{\cos{(u)}}^{2}}}{{{\sin{(u)}}^{2}}}{R}^{3}^{1 1 2}=0
+{R}^{1}^{1 1 3}=0
+{R}^{2}^{1 1 3}=0
+{R}^{3}^{1 1 3}=\frac{{{\cos{(u)}}^{2}}}{{{\sin{(u)}}^{2}}}{R}^{1}^{1 2 1}=0
+{R}^{2}^{1 2 1}=-\frac{{{\cos{(u)}}^{2}}}{{{\sin{(u)}}^{2}}}{R}^{3}^{1 2 1}=0
+{R}^{1}^{1 2 2}=0
+{R}^{2}^{1 2 2}=0
+{R}^{3}^{1 2 2}=0
+{R}^{1}^{1 2 3}=0
+{R}^{2}^{1 2 3}=0
+{R}^{3}^{1 2 3}=0
+{R}^{1}^{1 3 1}=0
+{R}^{2}^{1 3 1}=0
+{R}^{3}^{1 3 1}=-\frac{{{\cos{(u)}}^{2}}}{{{\sin{(u)}}^{2}}}{R}^{1}^{1 3 2}=0
+{R}^{2}^{1 3 2}=0
+{R}^{3}^{1 3 2}=0
+{R}^{1}^{1 3 3}=0
+{R}^{2}^{1 3 3}=0
+{R}^{3}^{1 3 3}=0
+{R}^{1}^{2 1 1}=0
+{R}^{2}^{2 1 1}=0
+{R}^{3}^{2 1 1}=0
+{R}^{1}^{2 1 2}={{\cos{(u)}}^{2}}-1
+{R}^{2}^{2 1 2}=0
+{R}^{3}^{2 1 2}=0
+{R}^{1}^{2 1 3}=0
+{R}^{2}^{2 1 3}=0
+{R}^{3}^{2 1 3}=0
+{R}^{1}^{2 2 1}=1-{{\cos{(u)}}^{2}}{R}^{2}^{2 2 1}=0
+{R}^{3}^{2 2 1}=0
+{R}^{1}^{2 2 2}=0
+{R}^{2}^{2 2 2}=0
+{R}^{3}^{2 2 2}=0
+{R}^{1}^{2 2 3}=0
+{R}^{2}^{2 2 3}=0
+{R}^{3}^{2 2 3}=-{{\cos{(u)}}^{2}}{R}^{1}^{2 3 1}=0
+{R}^{2}^{2 3 1}=0
+{R}^{3}^{2 3 1}=0
+{R}^{1}^{2 3 2}=0
+{R}^{2}^{2 3 2}=0
+{R}^{3}^{2 3 2}={{\cos{(u)}}^{2}}{R}^{1}^{2 3 3}=0
+{R}^{2}^{2 3 3}=0
+{R}^{3}^{2 3 3}=0
+{R}^{1}^{3 1 1}=0
+{R}^{2}^{3 1 1}=0
+{R}^{3}^{3 1 1}=0
+{R}^{1}^{3 1 2}=0
+{R}^{2}^{3 1 2}=0
+{R}^{3}^{3 1 2}=0
+{R}^{1}^{3 1 3}=\left( {{\cos{(u)}}^{2}}-1\right)  {{\sin{(v)}}^{2}}{R}^{2}^{3 1 3}=0
+{R}^{3}^{3 1 3}=0
+{R}^{1}^{3 2 1}=0
+{R}^{2}^{3 2 1}=0
+{R}^{3}^{3 2 1}=0
+{R}^{1}^{3 2 2}=0
+{R}^{2}^{3 2 2}=0
+{R}^{3}^{3 2 2}=0
+{R}^{1}^{3 2 3}=0
+{R}^{2}^{3 2 3}={{\cos{(u)}}^{2}} {{\sin{(v)}}^{2}}{R}^{3}^{3 2 3}=0
+{R}^{1}^{3 3 1}=\left( 1-{{\cos{(u)}}^{2}}\right)  {{\sin{(v)}}^{2}}{R}^{2}^{3 3 1}=0
+{R}^{3}^{3 3 1}=0
+{R}^{1}^{3 3 2}=0
+{R}^{2}^{3 3 2}=-{{\cos{(u)}}^{2}} {{\sin{(v)}}^{2}}{R}^{3}^{3 3 2}=0
+{R}^{1}^{3 3 3}=0
+{R}^{2}^{3 3 3}=0
+{R}^{3}^{3 3 3}=0\mbox{}
+\]
+%%%%%%%%%%%%%%%%
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i234)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+/*Curvatura\ escalar\ -\ Na\ geometria\ diferencial*/\\
+crv:\ trigsimp(sum(sum(sum(ginv[i,j]*S[i,j,k,k],i,1,np),j,1,np),k,1,np))\$;\\
+disp(R\ =\ crv)\$;
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle R=\frac{6 {{\sin{(u)}}^{2}}-2}{{{a}^{2}} {{\sin{(u)}}^{2}}}\mbox{}
+\]
+%%%%%%%%%%%%%%%%
+
+
+\noindent
+%%%%%%%%
+%% INPUT:
+\begin{minipage}[t]{4.000000em}\color{red}\bfseries
+(\% i236)	
+\end{minipage}
+\begin{minipage}[t]{\textwidth}\color{blue}
+/*Calculo\ do\ tensor\ de\ curvatura\ na\ relatividade\ geral*/\\
+crg:\ -1/2*crv\$;\\
+disp(Curvatura\ =\ crg)\$;
+\end{minipage}
+%%%% OUTPUT:
+\[\displaystyle \ensuremath{\mathrm{Curvatura}}=-\frac{6 {{\sin{(u)}}^{2}}-2}{2 {{a}^{2}} {{\sin{(u)}}^{2}}}\mbox{}
+\]
+%%%%%%%%%%%%%%%%
+\end{document}
